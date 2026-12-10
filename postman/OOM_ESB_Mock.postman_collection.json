@@ -1,0 +1,1746 @@
+{
+  "info": {
+    "name": "OOM ESB mock",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "userId",
+      "value": "udxp_bff"
+    },
+    {
+      "key": "tokenId",
+      "value": "mock-token-123"
+    }
+  ],
+  "item": [
+    {
+      "name": "customermgmt-app",
+      "item": [
+        {
+          "name": "RetrieveCustomer · RETRIEVE_CUSTOMER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customermgmt-app/v1/customer/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customermgmt-app",
+                "v1",
+                "customer",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_CUSTOMER\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"additionalInformation\": [\n      {\n        \"name\": \"MSISDN\",\n        \"value\": \"96891000002\"\n      }\n    ]\n  }\n}"
+            },
+            "description": "CustomerMgmt.RetrieveCustomer.ReqResp.REST"
+          }
+        },
+        {
+          "name": "RetrieveCustomer · RETRIEVE_CUSTOMER_STATUS_INFO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customermgmt-app/v1/customer/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customermgmt-app",
+                "v1",
+                "customer",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_CUSTOMER_STATUS_INFO\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"additionalInformation\": [\n      {\n        \"name\": \"DOCUMENT_NUMBER\",\n        \"value\": \"90123456\"\n      }\n    ]\n  }\n}"
+            },
+            "description": "CustomerMgmt.RetrieveCustomer.ReqResp.REST"
+          }
+        },
+        {
+          "name": "CreateCustomer · CREATE_CUSTOMER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customermgmt-app/v1/customer/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customermgmt-app",
+                "v1",
+                "customer",
+                "create"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"CREATE_CUSTOMER\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"firstName\": \"Maryam\",\n    \"lastName\": \"Al Saadi\",\n    \"idType\": \"CIVIL_ID\",\n    \"idNumber\": \"90999888\",\n    \"birthDate\": \"1998-02-02\",\n    \"email\": \"maryam.s@example.com\"\n  }\n}"
+            },
+            "description": "CustomerMgmt.CreateCustomer.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "productmgmt-app",
+      "item": [
+        {
+          "name": "RetrieveProductOfferings · RETRIEVE_PRODUCT_OFFERINGS_BASE_ADDON_PLANS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productmgmt-app/v1/product/retrieve/offerings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productmgmt-app",
+                "v1",
+                "product",
+                "retrieve",
+                "offerings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_PRODUCT_OFFERINGS_BASE_ADDON_PLANS\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"additionalInformation\": [\n      {\n        \"name\": \"catalogShortCode\",\n        \"value\": \"mainAndAddonPlans\"\n      },\n      {\n        \"name\": \"productType\",\n        \"value\": \"Mobile\"\n      },\n      {\n        \"name\": \"lineType\",\n        \"value\": \"Prepaid\"\n      },\n      {\n        \"name\": \"LANGUAGE\",\n        \"value\": \"en\"\n      }\n    ]\n  }\n}"
+            },
+            "description": "ProductMgmt.RetrieveProductOfferings.ReqResp.REST"
+          }
+        },
+        {
+          "name": "RetrieveSpecialOffers · RETRIEVE_SPECIAL_OFFERS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/productmgmt-app/v1/product/retrieve/specialoffers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productmgmt-app",
+                "v1",
+                "product",
+                "retrieve",
+                "specialoffers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_SPECIAL_OFFERS\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000003\"\n  }\n}"
+            },
+            "description": "ProductMgmt.RetrieveSpecialOffers.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "subscriptionmgmt-app",
+      "item": [
+        {
+          "name": "RetrieveCustomerSubscriptions · RETRIEVE_CUSTOMER_SUBSCRIPTIONS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/subscriptionmgmt-app/v1/subscriptions/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "subscriptionmgmt-app",
+                "v1",
+                "subscriptions",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_CUSTOMER_SUBSCRIPTIONS\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000002\"\n  }\n}"
+            },
+            "description": "SubscriptionMgmt.RetrieveCustomerSubscriptions.ReqResp.REST"
+          }
+        }
+      ]
+    },
+    {
+      "name": "agreementmgmt-app",
+      "item": [
+        {
+          "name": "RetrieveAgreementSpecification · RETRIEVE_COMMITMENTS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agreementmgmt-app/v1/agreement/specification/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agreementmgmt-app",
+                "v1",
+                "agreement",
+                "specification",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_COMMITMENTS\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000001\"\n  }\n}"
+            },
+            "description": "AgreementMgmt.RetrieveAgreementSpecification.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "accountmgmt-app",
+      "item": [
+        {
+          "name": "GetSubscriberBalance · GET_SUBSCRIBER_BALANCE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/accountmgmt-app/v1/subscriber/balance/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "accountmgmt-app",
+                "v1",
+                "subscriber",
+                "balance",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"GET_SUBSCRIBER_BALANCE\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"additionalInformation\": [\n      {\n        \"name\": \"SUBSCRIBER_FORMAT\",\n        \"value\": \"1\"\n      },\n      {\n        \"name\": \"SUBSCRIBER_NUMBER\",\n        \"value\": \"96891000002\"\n      },\n      {\n        \"name\": \"PAYMENT_TYPE\",\n        \"value\": \"PREPAID\"\n      },\n      {\n        \"name\": \"REQUEST_MAIN_ACCOUNT_BALANCE_FLAG\",\n        \"value\": \"TRUE\"\n      }\n    ]\n  }\n}"
+            },
+            "description": "AccountMgmt.RetrieveAccountDetails.ReqResp.REST"
+          }
+        },
+        {
+          "name": "ValidateCreditLimit · VALIDATE_CREDIT_LIMIT_MIGRATION",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/accountmgmt-app/v1/account/creditlimit/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "accountmgmt-app",
+                "v1",
+                "account",
+                "creditlimit",
+                "validate"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"VALIDATE_CREDIT_LIMIT_MIGRATION\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"customerType\": \"C\",\n    \"customerTypeId\": 1,\n    \"lineType\": \"Mobile\",\n    \"paymentType\": \"Postpaid\",\n    \"birthDate\": \"1995-07-22T00:00:00\",\n    \"idNo\": \"90234567\",\n    \"idTypeId\": 1,\n    \"bundleId\": \"SHAHRY_20\"\n  }\n}"
+            },
+            "description": "AccountMgmt.ValidateAccountDetails.ReqResp.REST"
+          }
+        },
+        {
+          "name": "MangeBillingAccount · UPDATE_BILLING_ACCOUNT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/accountmgmt-app/v1/billingaccount/manage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "accountmgmt-app",
+                "v1",
+                "billingaccount",
+                "manage"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"UPDATE_BILLING_ACCOUNT\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"ACCOUNT_NUMBER\": \"ACC5002\",\n    \"BILL_FORMAT\": \"E_BILL\",\n    \"BILL_EMAIL\": \"fatma.new@example.com\"\n  }\n}"
+            },
+            "description": "AccountMgmt.ManageBillingAccount.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        },
+        {
+          "name": "Refill · VOUCHER_REFILL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/accountmgmt-app/v1/subscriber/refill",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "accountmgmt-app",
+                "v1",
+                "subscriber",
+                "refill"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"VOUCHER_REFILL\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000003\",\n    \"VOUCHER_PIN\": \"1234567890123456\"\n  }\n}"
+            },
+            "description": "AccountMgmt.Refill.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "customerbillmgmt-app",
+      "item": [
+        {
+          "name": "GetBillingInquiry · GET_BILLING_INQUIRY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customerbillmgmt-app/v1/billing/inquiry/get",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customerbillmgmt-app",
+                "v1",
+                "billing",
+                "inquiry",
+                "get"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"GET_BILLING_INQUIRY\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"additionalInformation\": [\n      {\n        \"name\": \"SUBSCRIBER_NUMBER\",\n        \"value\": \"96891000001\"\n      },\n      {\n        \"name\": \"ACCOUNT_NUMBER\",\n        \"value\": \"ACC5001\"\n      }\n    ]\n  }\n}"
+            },
+            "description": "CustomerBillMgmt.ManageCustomerBills.ReqResp.REST"
+          }
+        },
+        {
+          "name": "GetBillingInquiry · GET_LEGAL_FEE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customerbillmgmt-app/v1/billing/inquiry/get",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customerbillmgmt-app",
+                "v1",
+                "billing",
+                "inquiry",
+                "get"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"GET_LEGAL_FEE\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"ACCOUNT_NUMBER\": \"ACC5004\"\n  }\n}"
+            },
+            "description": "CustomerBillMgmt.ManageCustomerBills.ReqResp.REST"
+          }
+        },
+        {
+          "name": "RetrieveCustomerBill · GET_BILL_HISTORY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customerbillmgmt-app/v1/customer/bill/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customerbillmgmt-app",
+                "v1",
+                "customer",
+                "bill",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"GET_BILL_HISTORY\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"ACCOUNT_NUMBER\": \"ACC5001\"\n  }\n}"
+            },
+            "description": "CustomerBillMgmt.ManageCustomerBill.ReqResp.REST"
+          }
+        },
+        {
+          "name": "RetrieveCustomerBill · DOWNLOAD_BILL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customerbillmgmt-app/v1/customer/bill/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customerbillmgmt-app",
+                "v1",
+                "customer",
+                "bill",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"DOWNLOAD_BILL\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"BILL_ID\": \"BILL-5001-2412\"\n  }\n}"
+            },
+            "description": "CustomerBillMgmt.ManageCustomerBill.ReqResp.REST"
+          }
+        },
+        {
+          "name": "RetrieveCustomerBill · REQUEST_INTERIM_BILL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customerbillmgmt-app/v1/customer/bill/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customerbillmgmt-app",
+                "v1",
+                "customer",
+                "bill",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"REQUEST_INTERIM_BILL\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"additionalInformation\": [\n      {\n        \"name\": \"BILL_RUN_ID\",\n        \"value\": \"mock-uuid\"\n      },\n      {\n        \"name\": \"ACCOUNT_NUMBER\",\n        \"value\": \"ACC5001\"\n      },\n      {\n        \"name\": \"DISPATCH_REQUIRED\",\n        \"value\": \"N\"\n      }\n    ]\n  }\n}"
+            },
+            "description": "CustomerBillMgmt.ManageCustomerBill.ReqResp.REST"
+          }
+        }
+      ]
+    },
+    {
+      "name": "paymentmgmt-app",
+      "item": [
+        {
+          "name": "RetrievePaymentDetails · RETRIEVE_PAYMENT_HISTORY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/paymentmgmt-app/v1/transaction/details/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "paymentmgmt-app",
+                "v1",
+                "transaction",
+                "details",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_PAYMENT_HISTORY\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"ACCOUNT_NUMBER\": \"ACC5001\"\n  }\n}"
+            },
+            "description": "PaymentMgmt.RetrievePaymentDetails.ReqResp.REST"
+          }
+        }
+      ]
+    },
+    {
+      "name": "usagemgmt-app",
+      "item": [
+        {
+          "name": "RetrieveUsageHistory · RETRIEVE_USAGE_HISTORY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usagemgmt-app/v1/usage/history/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usagemgmt-app",
+                "v1",
+                "usage",
+                "history",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_USAGE_HISTORY\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000002\",\n    \"USAGE_TYPE\": \"VOICE\"\n  }\n}"
+            },
+            "description": "UsageMgmt.RetrieveUsageHistory.ReqResp.REST"
+          }
+        },
+        {
+          "name": "RetrieveRechargeHistory · RETRIEVE_RECHARGE_HISTORY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usagemgmt-app/v1/recharge/history/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usagemgmt-app",
+                "v1",
+                "recharge",
+                "history",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_RECHARGE_HISTORY\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000002\"\n  }\n}"
+            },
+            "description": "UsageMgmt.RetrieveRechargeHistory.ReqResp.REST"
+          }
+        },
+        {
+          "name": "RetrievePurchaseHistory · RETRIEVE_PURCHASE_HISTORY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usagemgmt-app/v1/purchase/history/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usagemgmt-app",
+                "v1",
+                "purchase",
+                "history",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_PURCHASE_HISTORY\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000002\"\n  }\n}"
+            },
+            "description": "UsageMgmt.RetrievePurchaseHistory.ReqResp.REST"
+          }
+        }
+      ]
+    },
+    {
+      "name": "resourcemgmt-app",
+      "item": [
+        {
+          "name": "RetrieveSimAndPUKInformation · RETRIEVE_SIM_PUK",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/resourcemgmt-app/v1/resource/retrieve/simandpukinfo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resourcemgmt-app",
+                "v1",
+                "resource",
+                "retrieve",
+                "simandpukinfo"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_SIM_PUK\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"additionalInformation\": [\n      {\n        \"name\": \"MSISDN\",\n        \"value\": \"96891000002\"\n      }\n    ]\n  }\n}"
+            },
+            "description": "ResourceMgmt.RetrieveResources.ReqResp.REST"
+          }
+        },
+        {
+          "name": "RetrieveResourceAttributes · RETRIEVE_MOBILE_RESOURCE_ATTRIBUTES",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/resourcemgmt-app/v1/resource/retrieve/attributes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resourcemgmt-app",
+                "v1",
+                "resource",
+                "retrieve",
+                "attributes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_MOBILE_RESOURCE_ATTRIBUTES\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000003\"\n  }\n}"
+            },
+            "description": "ResourceMgmt.RetrieveResourceAttributes.ReqResp.REST"
+          }
+        },
+        {
+          "name": "RetrieveResourceAttributes · RETRIEVE_ICCID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/resourcemgmt-app/v1/resource/retrieve/attributes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resourcemgmt-app",
+                "v1",
+                "resource",
+                "retrieve",
+                "attributes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_ICCID\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"SIM_TYPE\": \"ESIM\"\n  }\n}"
+            },
+            "description": "ResourceMgmt.RetrieveResourceAttributes.ReqResp.REST"
+          }
+        },
+        {
+          "name": "ValidateResource · VALIDATE_USSD_MOBILE_NUMBER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/resourcemgmt-app/v1/resources/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resourcemgmt-app",
+                "v1",
+                "resources",
+                "validate"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"VALIDATE_USSD_MOBILE_NUMBER\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96892555666\"\n  }\n}"
+            },
+            "description": "ResourceMgmt.ValidateResources.ReqResp.REST"
+          }
+        },
+        {
+          "name": "RetrieveNumberInformation · RETRIEVE_NUMBER_INFORMATION",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/resourcemgmt-app/v1/resource/numberinformation/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resourcemgmt-app",
+                "v1",
+                "resource",
+                "numberinformation",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_NUMBER_INFORMATION\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"CATEGORY\": \"NORMAL\",\n    \"LIMIT\": 3\n  }\n}"
+            },
+            "description": "ResourceMgmt.RetrieveNumberInformation.ReqResp.REST"
+          }
+        },
+        {
+          "name": "ReserveUnreserveNumber · RESERVE_RESOURCE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/resourcemgmt-app/v1/reserveresources/reserveunreservenumber",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resourcemgmt-app",
+                "v1",
+                "reserveresources",
+                "reserveunreservenumber"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RESERVE_RESOURCE\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891100001\",\n    \"RESERVED_BY\": \"ORDER-DEMO\"\n  }\n}"
+            },
+            "description": "ResourceMgmt.ReserveUnreserveNumber.ReqResp.REST"
+          }
+        },
+        {
+          "name": "ValidateResource · VALIDATE_SIM",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/resourcemgmt-app/v1/resources/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resourcemgmt-app",
+                "v1",
+                "resources",
+                "validate"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"VALIDATE_SIM\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"ICCID\": \"8996802201000000101\"\n  }\n}"
+            },
+            "description": "ResourceMgmt.ValidateResources.ReqResp.REST"
+          }
+        },
+        {
+          "name": "ReserveUnreserveNumber · UNRESERVE_RESOURCE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/resourcemgmt-app/v1/reserveresources/reserveunreservenumber",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resourcemgmt-app",
+                "v1",
+                "reserveresources",
+                "reserveunreservenumber"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"UNRESERVE_RESOURCE\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891100008\",\n    \"RESERVED_BY\": \"ORDER-SEED\"\n  }\n}"
+            },
+            "description": "ResourceMgmt.ReserveUnreserveNumber.ReqResp.REST"
+          }
+        }
+      ]
+    },
+    {
+      "name": "servicequalificationmgmt-app",
+      "item": [
+        {
+          "name": "RetrieveAvailableTechnology · RETRIEVE_AVAILABLE_TECH",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/servicequalificationmgmt-app/v1/available/technology/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servicequalificationmgmt-app",
+                "v1",
+                "available",
+                "technology",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_AVAILABLE_TECH\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"LATITUDE\": 23.595,\n    \"LONGITUDE\": 58.41\n  }\n}"
+            },
+            "description": "ServiceQualificationMgmt.RetrieveAvailableTechnology.ReqResp.REST"
+          }
+        },
+        {
+          "name": "CheckServiceQualification · CHECK_SERVICE_QUALIFICATION",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/servicequalificationmgmt-app/v1/servicequalification/check",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servicequalificationmgmt-app",
+                "v1",
+                "servicequalification",
+                "check"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"CHECK_SERVICE_QUALIFICATION\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000002\",\n    \"bundleId\": \"HALA_PLUS_20\"\n  }\n}"
+            },
+            "description": "ServiceQualificationMgmt.ManageServiceQualification.ReqResp.REST"
+          }
+        }
+      ]
+    },
+    {
+      "name": "troubleticketmgmt-app",
+      "item": [
+        {
+          "name": "TrackTicket · TRACK_TICKET",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/troubleticketmgmt-app/v1/ticket/track",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "troubleticketmgmt-app",
+                "v1",
+                "ticket",
+                "track"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"TRACK_TICKET\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000001\"\n  }\n}"
+            },
+            "description": "TroubleTicketMgmt.TrackTicket.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "payment-app",
+      "item": [
+        {
+          "name": "GetDirectDebitInfo · GET_DIRECT_DEBIT_INFO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payment-app/directdebitservices/getdirectdebitinfo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payment-app",
+                "directdebitservices",
+                "getdirectdebitinfo"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"GET_DIRECT_DEBIT_INFO\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"ACCOUNT_NUMBER\": \"ACC5001\"\n  }\n}"
+            },
+            "description": "Payment.DirectDebitServices.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        },
+        {
+          "name": "GetUnsubscribeReasons · GET_UNSUBSCRIBE_REASONS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payment-app/directdebitservices/getunsubscribereasons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payment-app",
+                "directdebitservices",
+                "getunsubscribereasons"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"GET_UNSUBSCRIBE_REASONS\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"LANGUAGE\": \"en\"\n  }\n}"
+            },
+            "description": "Payment.DirectDebitServices.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        },
+        {
+          "name": "UpdateDirectDebit · UPDATE_DIRECT_DEBIT_DATE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payment-app/directdebitservices/updatedirectdebit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payment-app",
+                "directdebitservices",
+                "updatedirectdebit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"UPDATE_DIRECT_DEBIT_DATE\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"ACCOUNT_NUMBER\": \"ACC5001\",\n    \"DEBIT_DAY\": 10\n  }\n}"
+            },
+            "description": "Payment.DirectDebitServices.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        },
+        {
+          "name": "RemoveDirectDebitCard · REMOVE_DIRECT_DEBIT_CARD",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payment-app/directdebitservices/removedirectdebitcard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payment-app",
+                "directdebitservices",
+                "removedirectdebitcard"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"REMOVE_DIRECT_DEBIT_CARD\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"ACCOUNT_NUMBER\": \"ACC5004\"\n  }\n}"
+            },
+            "description": "Payment.DirectDebitServices.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        },
+        {
+          "name": "CancelDirectDebit · CANCEL_DIRECT_DEBIT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payment-app/directdebitservices/canceldirectdebit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payment-app",
+                "directdebitservices",
+                "canceldirectdebit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"CANCEL_DIRECT_DEBIT\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"ACCOUNT_NUMBER\": \"ACC5001\",\n    \"REASON_CODE\": \"R01\"\n  }\n}"
+            },
+            "description": "Payment.DirectDebitServices.ReqResp.REST"
+          }
+        }
+      ]
+    },
+    {
+      "name": "loyaltymgmt-app",
+      "item": [
+        {
+          "name": "retrieveBasicLoyaltySubscDetails · RETRIEVE_LOYALTY_DETAILS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loyaltymgmt-app/v1/loyalty/subscription/details/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "loyaltymgmt-app",
+                "v1",
+                "loyalty",
+                "subscription",
+                "details",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_LOYALTY_DETAILS\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000001\"\n  }\n}"
+            },
+            "description": "LoyaltyMgmt.RetrieveLoyaltyDetails.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        },
+        {
+          "name": "retrieveRedemptionOptions · RETRIEVE_REDEMPTION_OPTIONS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loyaltymgmt-app/v1/loyalty/redemption/options/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "loyaltymgmt-app",
+                "v1",
+                "loyalty",
+                "redemption",
+                "options",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_REDEMPTION_OPTIONS\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000001\"\n  }\n}"
+            },
+            "description": "LoyaltyMgmt.RetrieveRedemptionOptions.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        },
+        {
+          "name": "RetrievePointsHistory · RETRIEVE_POINTS_HISTORY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loyaltymgmt-app/v1/loyalty/points/history/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "loyaltymgmt-app",
+                "v1",
+                "loyalty",
+                "points",
+                "history",
+                "retrieve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"RETRIEVE_POINTS_HISTORY\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000001\",\n    \"STATUS\": \"ALL\"\n  }\n}"
+            },
+            "description": "LoyaltyMgmt.RetrievePointsHistory.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        },
+        {
+          "name": "RedeemPoints · REDEEM_POINTS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loyaltymgmt-app/v1/loyalty/points/redeem",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "loyaltymgmt-app",
+                "v1",
+                "loyalty",
+                "points",
+                "redeem"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"REDEEM_POINTS\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000001\",\n    \"OFFER_ID\": \"LO-01\"\n  }\n}"
+            },
+            "description": "LoyaltyMgmt.RedeemPoints.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        },
+        {
+          "name": "SubscribeToLoyaltyPoints · SUBSCRIBE_LOYALTY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/loyaltymgmt-app/v1/loyalty/subscribe",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "loyaltymgmt-app",
+                "v1",
+                "loyalty",
+                "subscribe"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"SUBSCRIBE_LOYALTY\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000003\"\n  }\n}"
+            },
+            "description": "LoyaltyMgmt.SubscribeToLoyalty.ReqResp.REST · path assumed (no URL in Spec v4.7)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "documentmgmt-app",
+      "item": [
+        {
+          "name": "UploadDocument · UPLOAD_DOCUMENTS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documentmgmt-app/v1/docs/upload",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentmgmt-app",
+                "v1",
+                "docs",
+                "upload"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"UPLOAD_DOCUMENTS\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"customerId\": \"CUST1002\",\n    \"documentType\": \"CIVIL_ID_FRONT\",\n    \"fileName\": \"civil_front.jpg\",\n    \"content\": \"bW9jaw==\"\n  }\n}"
+            },
+            "description": "DocumentMgmt.UploadDocuments.ReqResp.REST"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ordermgmt-app",
+      "item": [
+        {
+          "name": "SubmitCart · SUBMIT_CART_ACTV_PREPAID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ordermgmt-app/v1/cart/submit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ordermgmt-app",
+                "v1",
+                "cart",
+                "submit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"SUBMIT_CART_ACTV_PREPAID\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"customerId\": \"CUST1002\",\n    \"MSISDN\": \"96891100001\",\n    \"ICCID\": \"8996802201000000101\",\n    \"lineType\": \"Mobile\",\n    \"paymentType\": \"Prepaid\",\n    \"cartItems\": [\n      {\n        \"id\": 1,\n        \"action\": \"add\",\n        \"productId\": \"HALA_PLUS_11\"\n      }\n    ]\n  }\n}"
+            },
+            "description": "OrderMgmt.ManageCart.ReqResp.REST"
+          }
+        },
+        {
+          "name": "SubmitCart · SUBMIT_CART_ADD_ADDON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "USER_ID",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "TOKEN_ID",
+                "value": "{{tokenId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ordermgmt-app/v1/cart/submit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ordermgmt-app",
+                "v1",
+                "cart",
+                "submit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"header\": {\n    \"transactionId\": \"{{$timestamp}}\",\n    \"activityName\": \"SUBMIT_CART_ADD_ADDON\",\n    \"timeStamp\": \"2026-12-11T10:00:00\",\n    \"additionalInformation\": [\n      {\n        \"name\": \"CHANNEL\",\n        \"value\": \"mobileApp\"\n      }\n    ]\n  },\n  \"requestPayload\": {\n    \"MSISDN\": \"96891000002\",\n    \"cartItems\": [\n      {\n        \"id\": 1,\n        \"action\": \"add\",\n        \"productId\": \"ADD_DATA_5GB\"\n      }\n    ]\n  }\n}"
+            },
+            "description": "OrderMgmt.ManageCart.ReqResp.REST"
+          }
+        }
+      ]
+    }
+  ]
+}
