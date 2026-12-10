@@ -1,0 +1,31 @@
+services:
+  mysql:
+    image: mysql:8.0
+    command: ["--default-authentication-plugin=mysql_native_password", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: oom_esb_mock
+      MYSQL_USER: oom
+      MYSQL_PASSWORD: oom_pass
+    ports: ["3306:3306"]
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro   # runs 01_schema.sql then 02_seed.sql on first start
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-prootpass"]
+      interval: 5s
+      retries: 20
+  esb-mock:
+    build: .
+    depends_on:
+      mysql: { condition: service_healthy }
+    environment:
+      PORT: 8080
+      DB_HOST: mysql
+      DB_USER: oom
+      DB_PASSWORD: oom_pass
+      DB_NAME: oom_esb_mock
+      MOCK_AUTH: "on"
+      ESB_USER_ID: udxp_bff
+      ESB_TOKEN_ID: mock-token-123
+      MOCK_LATENCY_MS: 0
+    ports: ["8080:8080"]

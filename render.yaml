@@ -1,0 +1,33 @@
+# Render Blueprint: New > Blueprint > pick this repo. Render asks for the values marked sync: false.
+services:
+  - type: web
+    name: oom-esb-mock
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: MOCK_AUTH
+        value: "on"
+      - key: ESB_USER_ID
+        value: udxp_bff
+      - key: ESB_TOKEN_ID
+        generateValue: true      # random token; copy it from Render > Environment
+      - key: MOCK_LATENCY_MS
+        value: "0"
+      - key: DB_SSL
+        value: "true"
+      - key: DB_NAME
+        value: oom_esb_mock
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_HOST
+        sync: false              # TiDB host, e.g. gateway01.xx-xxxx-1.prod.aws.tidbcloud.com
+      - key: DB_USER
+        sync: false              # TiDB user, e.g. 2abcXYZ.root
+      - key: DB_PASSWORD
+        sync: false
