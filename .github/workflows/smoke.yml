@@ -1,0 +1,36 @@
+# Runs the 44 sample calls against the public URL. Runs after every push (waits for Render) or on demand.
+name: Smoke test (public URL)
+on:
+  workflow_dispatch:
+    inputs:
+      reload_data: { description: "Reload mock data first", type: boolean, default: true }
+  push:
+    branches: [main]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci --omit=dev
+      - name: Reload mock data
+        if: github.event_name == 'push' || inputs.reload_data
+        run: node scripts/db-init.js
+        env:
+          DB_SSL: "true"
+          DB_INIT_CREATE_USER: "false"
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT || '4000' }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_NAME: oom_esb_mock
+      - name: Wait for Render deploy and wake-up
+        run: |
+          [ "${{ github.event_name }}" = "push" ] && sleep 240
+          for i in $(seq 1 30); do curl -fsS "${{ vars.BASE_URL }}/health" && exit 0; sleep 10; done; exit 1
+      - run: node scripts/smoke.js
+        env:
+          BASE_URL: ${{ vars.BASE_URL }}
+          ESB_USER_ID: udxp_bff
+          ESB_TOKEN_ID: ${{ secrets.ESB_TOKEN_ID }}
