@@ -1,0 +1,20 @@
+# Actions > "Load mock data" > Run workflow. Drops and reloads oom_esb_mock in TiDB Cloud.
+name: Load mock data
+on: workflow_dispatch
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci --omit=dev
+      - run: node scripts/db-init.js
+        env:
+          DB_SSL: "true"
+          DB_INIT_CREATE_USER: "false"
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT || '4000' }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_NAME: oom_esb_mock
