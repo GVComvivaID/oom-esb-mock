@@ -1,0 +1,22 @@
+# Actions > "Check DB secrets" > Run workflow. Prints only lengths and whitespace flags, never values.
+name: Check DB secrets
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci --omit=dev
+      - name: Inspect and load with trimmed values
+        env:
+          H: ${{ secrets.DB_HOST }}
+          U: ${{ secrets.DB_USER }}
+          P: ${{ secrets.DB_PASSWORD }}
+        run: |
+          for n in H U P; do v="${!n}"; t="$(printf %s "$v" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"; echo "$n length=${#v} trimmed=${#t} has_whitespace=$([ "$v" != "$t" ] && echo yes || echo no)"; done
+          export DB_HOST="$(printf %s "$H" | tr -d '[:space:]')" DB_USER="$(printf %s "$U" | tr -d '[:space:]')"
+          export DB_PASSWORD="$(printf %s "$P" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          echo "user suffix: ${DB_USER: -5}"
+          DB_SSL=true DB_INIT_CREATE_USER=false DB_PORT=4000 DB_NAME=oom_esb_mock node scripts/db-init.js
