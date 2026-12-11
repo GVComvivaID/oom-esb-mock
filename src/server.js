@@ -64,6 +64,15 @@ app.get(['/', '/catalog'], (_req, res) => res.json({
 
 app.get('/audit', async (req, res) => res.json(await q('SELECT * FROM api_audit ORDER BY id DESC LIMIT ?', [Number(req.query.limit || 50)])));
 
+// API spec and Swagger UI (spec built by scripts/make-openapi.js)
+const specDir = require('path').join(__dirname, '..', 'openapi');
+app.get('/openapi.json', (_req, res) => res.sendFile(require('path').join(specDir, 'openapi.json')));
+app.get('/openapi.yaml', (_req, res) => res.type('text/yaml').sendFile(require('path').join(specDir, 'openapi.yaml')));
+app.get('/docs', (_req, res) => res.type('html').send(`<!doctype html><html><head><meta charset="utf-8"><title>OOM ESB mock API</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css"></head><body><div id="ui"></div>
+<script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+<script>SwaggerUIBundle({ url: '/openapi.json', dom_id: '#ui', deepLinking: true, docExpansion: 'none', tryItOutEnabled: true });</script></body></html>`));
+
 app.use((req, res) => res.status(404).json({ error: { errorCode: '404', errorMessage: `No operation at ${req.method} ${req.path}. See GET /catalog` } }));
 
 const port = Number(process.env.PORT || 8080);
