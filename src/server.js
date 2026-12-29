@@ -4,6 +4,8 @@ const { EsbError, parse, ok, err } = require('./lib/esb');
 const ops = require('./ops');
 
 const app = express();
+// Home BFF for the front-end teams, under /bff. Built from oom-udxp-app (apps/bff/src/home). Must stay before express.json.
+try { app.use(require('./bff/home-bff.cjs').homeBff()); } catch (e) { console.error('Home BFF not started:', e.message); }
 app.use(express.json({ limit: '8mb' }));
 
 const AUTH = (process.env.MOCK_AUTH || 'on') !== 'off';
